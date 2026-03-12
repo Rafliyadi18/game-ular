@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Xbox Style</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+h2 {
+    margin: 15px;
+}
+
+.game {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background: #222;
+    border: 4px solid #fff;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.snake {
+    width: 20px;
+    height: 20px;
+    background: lime;
+    position: absolute;
+    border-radius: 4px;
+}
+
+.door {
+    width: 20px;
+    height: 20px;
+    background: red;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+}
+
+/* === D-PAD XBOX STYLE === */
+.dpad {
+    margin-top: 30px;
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.dpad button {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #333;
+    border: none;
+    color: white;
+    font-size: 22px;
+    border-radius: 12px;
+    box-shadow: 0 5px #000;
+}
+
+.dpad button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px #000;
+    background: #0f0;
+    color: black;
+}
+
+.up { top: 0; left: 60px; }
+.down { bottom: 0; left: 60px; }
+.left { left: 0; top: 60px; }
+.right { right: 0; top: 60px; }
+
+/* tengah kosong */
+.center {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #222;
+    top: 60px;
+    left: 60px;
+    border-radius: 15px;
+}
+</style>
+</head>
+<body>
+
+<h2>🐍 Masuk ke Pintu!</h2>
+
+<div class="game">
+    <div class="snake" id="snake"></div>
+    <div class="door"></div>
+</div>
+
+<div class="dpad">
+    <button class="up" onclick="move('up')">▲</button>
+    <button class="down" onclick="move('down')">▼</button>
+    <button class="left" onclick="move('left')">◀</button>
+    <button class="right" onclick="move('right')">▶</button>
+    <div class="center"></div>
+</div>
+
+<script>
+let snake = document.getElementById("snake");
+let x = 0;
+let y = 0;
+let step = 20;
+
+function move(direction) {
+    if (direction === "up") y -= step;
+    if (direction === "down") y += step;
+    if (direction === "left") x -= step;
+    if (direction === "right") x += step;
+
+    if (x < 0) x = 0;
+    if (y < 0) y = 0;
+    if (x > 280) x = 280;
+    if (y > 280) y = 280;
+
+    snake.style.left = x + "px";
+    snake.style.top = y + "px";
+
+    if (x === 280 && y === 280) {
+        alert("🎉 Kamu Menang!");
+        x = 0;
+        y = 0;
+        snake.style.left = "0px";
+        snake.style.top = "0px";
+    }
+}
+</script>
+
+</body>
+</html>
